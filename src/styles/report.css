@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Screening Master Advance Report page
+   ========================================================================== */
+
+.report-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-5);
+}
+
+/* --- Report type (pale yellow panel) ----------------------------------- */
+
+.report-type {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  padding: var(--sp-4);
+  background: var(--highlight);
+  border: 1px solid var(--highlight-border);
+  border-radius: var(--radius-lg);
+}
+
+.report-type__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.report-type__control {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 460px;
+}
+
+/* --- Filter heading ---------------------------------------------------- */
+
+.report-card__filter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--border);
+}
+
+.report-card__filter-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-section);
+}
+
+.report-card__filter-title svg {
+  color: var(--primary);
+}
+
+.report-filters {
+  margin-top: var(--sp-4);
+}
+
+/* --- Actions ----------------------------------------------------------- */
+
+.report-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: 1px dashed var(--border);
+}
+
+.report-card__actions-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+}
+
+.report-card__actions-note svg {
+  color: var(--text-muted);
+}
+
+/* --- Responsive -------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .report-card {
+    padding: var(--sp-4);
+  }
+
+  .report-type {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sp-3);
+  }
+
+  .report-type__control {
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .report-card__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .report-card__actions .btn {
+    width: 100%;
+  }
+
+  .report-card__actions-note {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Sidebar navigation
+   ========================================================================== */
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: var(--z-sidebar);
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-current-w);
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  transition: width 0.18s ease, transform 0.2s ease;
+  overflow: hidden;
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: var(--header-h);
+  padding: 0 var(--sp-4);
+  border-bottom: 1px solid var(--sidebar-border);
+  flex: 0 0 auto;
+}
+
+.sidebar__logo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--lavender), var(--lavender-strong));
+  color: var(--sidebar-bg);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.sidebar__brand-name {
+  color: var(--text-on-dark);
+  font-size: 15.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sidebar__scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sp-4) var(--sp-3) var(--sp-3);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.sidebar__scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar__scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.sidebar__group + .sidebar__group {
+  margin-top: var(--sp-4);
+}
+
+.sidebar__group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  width: 100%;
+  padding: var(--sp-1) var(--sp-2) var(--sp-2);
+  border: 0;
+  background: none;
+  color: var(--sidebar-text-dim);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sidebar__group-toggle:hover {
+  color: var(--sidebar-text);
+}
+
+.sidebar__group-toggle svg {
+  transition: transform 0.18s ease;
+}
+
+.sidebar__group-toggle[aria-expanded='false'] svg {
+  transform: rotate(-90deg);
+}
+
+.sidebar__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+/* `hidden` must beat the flex display above */
+.sidebar__list[hidden] {
+  display: none;
+}
+
+.sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: 9px var(--sp-3);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--sidebar-text);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar__item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-on-dark);
+}
+
+.sidebar__item svg {
+  flex: 0 0 auto;
+}
+
+.sidebar__item-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar__item.is-active {
+  background: var(--sidebar-active-bg);
+  color: var(--text-on-dark);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 0 var(--primary);
+}
+
+.sidebar__item[aria-disabled='true'] {
+  color: var(--sidebar-text-dim);
+  cursor: default;
+}
+
+.sidebar__item[aria-disabled='true']:hover {
+  background: none;
+  color: var(--sidebar-text-dim);
+}
+
+.sidebar__item-badge {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--sidebar-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* --- Collapsed (icon-only) mode ---------------------------------------- */
+
+.app[data-collapsed='true'] .sidebar {
+  width: var(--sidebar-collapsed-w);
+}
+
+.app[data-collapsed='true'] .sidebar__brand {
+  padding: 0;
+  justify-content: center;
+}
+
+.app[data-collapsed='true'] .sidebar__brand-name,
+.app[data-collapsed='true'] .sidebar__group-toggle span,
+.app[data-collapsed='true'] .sidebar__item-label,
+.app[data-collapsed='true'] .sidebar__item-badge {
+  display: none;
+}
+
+.app[data-collapsed='true'] .sidebar__group-toggle {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.app[data-collapsed='true'] .sidebar__item {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.sidebar__footer {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--sp-2) var(--sp-3);
+  border-top: 1px solid var(--sidebar-border);
+}
+
+.sidebar__collapse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--sidebar-text);
+}
+
+.sidebar__collapse:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-on-dark);
+}
+
+.app[data-collapsed='true'] .sidebar__collapse svg {
+  transform: rotate(180deg);
+}
+
+/* --- Drawer mode (tablet / mobile) ------------------------------------- */
+
+@media (max-width: 1023px) {
+  .sidebar,
+  .app[data-collapsed='true'] .sidebar {
+    width: var(--sidebar-w);
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-drawer);
+  }
+
+  .app[data-drawer-open='true'] .sidebar {
+    transform: translateX(0);
+  }
+
+  .app[data-collapsed='true'] .sidebar__brand {
+    padding: 0 var(--sp-4);
+    justify-content: flex-start;
+  }
+
+  .app[data-collapsed='true'] .sidebar__brand-name,
+  .app[data-collapsed='true'] .sidebar__group-toggle span,
+  .app[data-collapsed='true'] .sidebar__item-label,
+  .app[data-collapsed='true'] .sidebar__item-badge {
+    display: initial;
+  }
+
+  .app[data-collapsed='true'] .sidebar__group-toggle {
+    justify-content: space-between;
+    padding: var(--sp-1) var(--sp-2) var(--sp-2);
+  }
+
+  .app[data-collapsed='true'] .sidebar__item {
+    justify-content: flex-start;
+    padding: 9px var(--sp-3);
+  }
+
+  .sidebar__footer {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .sidebar__brand-name {
+    font-size: 14px;
+  }
+}

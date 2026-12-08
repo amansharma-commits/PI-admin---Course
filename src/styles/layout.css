@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Application shell: sidebar + top header + content region
+   ========================================================================== */
+
+.app {
+  --sidebar-current-w: var(--sidebar-w);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app[data-collapsed='true'] {
+  --sidebar-current-w: var(--sidebar-collapsed-w);
+}
+
+.app__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: var(--sidebar-current-w);
+  overflow-x: hidden;
+}
+
+.app__content {
+  flex: 1;
+  padding: var(--sp-5) var(--sp-5) var(--sp-6);
+  min-width: 0;
+}
+
+.page {
+  max-width: var(--page-max-w);
+  margin: 0 auto;
+}
+
+/* Backdrop behind the mobile navigation drawer */
+.app__backdrop {
+  display: none;
+}
+
+/* --- Page header ------------------------------------------------------- */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  margin-bottom: var(--sp-5);
+}
+
+.page-header__text {
+  min-width: 0;
+}
+
+.page-header__title {
+  font-size: var(--fs-title);
+  letter-spacing: -0.02em;
+}
+
+.page-header__subtitle {
+  margin-top: var(--sp-1);
+  color: var(--text-secondary);
+  font-size: var(--fs-body);
+}
+
+/* --- Empty screen (module nav entries with no screen built yet) -------- */
+
+.empty-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 360px;
+  padding: var(--sp-6);
+  text-align: center;
+  background: var(--card-bg);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.empty-screen__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: var(--sp-1);
+  border-radius: 12px;
+  background: #eef2f7;
+  color: var(--text-secondary);
+}
+
+.empty-screen__title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.empty-screen__text {
+  max-width: 380px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* --- Responsive -------------------------------------------------------- */
+
+/* Laptop: tighter padding */
+@media (max-width: 1439px) {
+  .app__content {
+    padding: var(--sp-4) var(--sp-4) var(--sp-6);
+  }
+
+  .page-header__title {
+    font-size: 26px;
+  }
+}
+
+/* Tablet & below: sidebar becomes a drawer */
+@media (max-width: 1023px) {
+  .app {
+    --sidebar-current-w: 0px;
+  }
+
+  .app__main {
+    margin-left: 0;
+  }
+
+  .app__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-backdrop);
+    background: rgba(8, 9, 54, 0.5);
+    border: 0;
+    padding: 0;
+    animation: fade-in 0.15s ease;
+  }
+
+  .app__content {
+    padding: var(--sp-4) var(--sp-4) var(--sp-5);
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .page-header {
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+
+  .page-header__title {
+    font-size: 23px;
+  }
+
+  .app__content {
+    padding: var(--sp-4) var(--sp-3) var(--sp-5);
+  }
+}
+
+@media (max-width: 479px) {
+  .page-header__title {
+    font-size: 21px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

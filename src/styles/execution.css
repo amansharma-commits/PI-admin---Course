@@ -1,0 +1,2128 @@
+/* ==========================================================================
+   Teacher-wise Plan Execution report
+   ========================================================================== */
+
+.exec-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+/* --- Filter bar --------------------------------------------------------- */
+
+.exec-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04), 0 1px 2px rgba(16, 24, 40, 0.02);
+}
+
+.exec-filters__fields {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Actions row placed below the input fields, right aligned */
+.exec-filters__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed #E2E8F0;
+}
+
+.exec-filters__submit-btn {
+  min-width: 120px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.exec-filters__clear-btn {
+  min-width: auto;
+  padding: 0 10px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: #2563EB;
+  font-weight: 600;
+}
+
+.exec-filters__clear-btn:hover {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: none;
+  box-shadow: none;
+}
+
+.exec-filters__clear-btn:focus-visible {
+  outline: 2px solid #BFDBFE;
+  outline-offset: 2px;
+}
+
+/* --- KPI cards ---------------------------------------------------------- */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.kpi-grid--3-cols {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kpi {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.kpi__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.kpi--blue .kpi__icon {
+  background: #DBEAFE;
+  color: #1D4ED8;
+}
+
+.kpi--green .kpi__icon {
+  background: #D1FAE5;
+  color: #047857;
+}
+
+.kpi--purple .kpi__icon {
+  background: #EDE9FE;
+  color: #6D28D9;
+}
+
+.kpi--red .kpi__icon {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.kpi__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.kpi__value {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.kpi__caption {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* --- Panels ------------------------------------------------------------- */
+
+.exec-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+  align-items: stretch;
+}
+
+.exec-panel {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-4);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.exec-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.exec-panel__title {
+  margin-bottom: var(--sp-3);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* --- Donut -------------------------------------------------------------- */
+
+.donut {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  flex: 1;
+}
+
+.donut__chart {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.donut__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.donut__total {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.donut__center-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.donut__legend {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.donut__legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 13px;
+}
+
+.donut__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.donut__legend-label {
+  color: var(--text-secondary);
+}
+
+.donut__legend-value {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+/* --- Teacher summary ---------------------------------------------------- */
+
+.teacher-summary {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.teacher-summary__row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.teacher-summary__avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--page-bg);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.teacher-summary__name {
+  flex: 0 0 108px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.teacher-summary__bar {
+  flex: 1;
+  height: 9px;
+  border-radius: 999px;
+  background: #E7EDF7;
+  overflow: hidden;
+}
+
+.teacher-summary__bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #3E7BFA;
+  transition: width 0.3s ease;
+}
+
+.teacher-summary__bar-fill--skeleton {
+  width: 60%;
+  background: #C9D8F5;
+}
+
+.teacher-summary__count {
+  flex: 0 0 84px;
+  text-align: right;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.teacher-summary__empty {
+  padding: var(--sp-4) 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* --- Plan bar chart ----------------------------------------------------- */
+
+.plan-chart {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: var(--sp-3);
+  padding-top: var(--sp-2);
+  min-height: 190px;
+}
+
+.plan-chart__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  flex: 1;
+}
+
+.plan-chart__value {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.plan-chart__track {
+  display: flex;
+  align-items: flex-end;
+  height: 130px;
+  width: 100%;
+  max-width: 62px;
+}
+
+.plan-chart__bar {
+  width: 100%;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  transition: height 0.3s ease;
+}
+
+.plan-chart__label {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* --- Error banner ------------------------------------------------------- */
+
+.exec-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-lg);
+  color: var(--danger);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+/* --- Table -------------------------------------------------------------- */
+
+.exec-table-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.exec-table-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.exec-table-card__title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.exec-table-card__search {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 260px;
+  height: 38px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+
+.exec-table-card__search:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+.exec-table-card__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
+}
+
+.exec-table-card__search input:focus {
+  outline: none;
+}
+
+/* Search box + Export to Excel live together so both execution tables share
+   one toolbar layout. */
+.exec-table-card__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.exec-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.exec-export-btn:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #c3ccda;
+  color: var(--primary);
+}
+
+.exec-export-btn:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+.exec-export-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.exec-export-btn__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #cbd5e1;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.exec-export-error {
+  margin: 0 0 var(--sp-3);
+  padding: 10px 12px;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.exec-table-scroll {
+  overflow-x: auto;
+}
+
+.exec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.exec-table th,
+.exec-table td {
+  padding: 13px 18px;
+  text-align: left;
+  border-bottom: 1px solid #EDF0F5;
+  vertical-align: middle;
+}
+
+.exec-table th:first-child,
+.exec-table td:first-child {
+  padding-left: var(--sp-5);
+}
+
+.exec-table th:last-child,
+.exec-table td:last-child {
+  padding-right: var(--sp-5);
+}
+
+.exec-table thead th {
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Give primary combined columns comfortable breathing room */
+.exec-table th:nth-child(1),
+.exec-table td:nth-child(1) {
+  min-width: 240px;
+}
+
+.exec-table th:nth-child(2),
+.exec-table td:nth-child(2) {
+  min-width: 190px;
+}
+
+/* School column: clean two-line wrap with balanced width */
+.exec-table th.exec-table__school-col,
+.exec-table td.exec-table__school-col {
+  white-space: normal;
+  min-width: 240px;
+  max-width: 320px;
+}
+
+.exec-table__school-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.35;
+  color: var(--text-primary);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.exec-table tbody tr:hover {
+  background: #F8FAFF;
+}
+
+.exec-table tbody tr.exec-table__row {
+  cursor: pointer;
+}
+
+/* Numeric columns: centred on the column's vertical axis (header + cells),
+   with a slightly larger figure than the body text so the counts read first. */
+.exec-table .num {
+  text-align: center;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.exec-table td.num {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.exec-table .mono {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-size: 12.5px;
+}
+
+.exec-table .strong {
+  font-weight: 600;
+}
+
+.exec-table__teacher-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exec-table__avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  user-select: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.exec-table__teacher-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.exec-table__meta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 1px;
+}
+
+.exec-table__teacher-name {
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.user-type-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.user-type-tag--teacher {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+
+.user-type-tag--special_educator {
+  background: #FAF5FF;
+  color: #7E22CE;
+  border: 1px solid #E9D5FF;
+}
+
+.user-type-tag--professional {
+  background: #ECFDF5;
+  color: #047857;
+  border: 1px solid #A7F3D0;
+}
+
+.exec-table__pi-id {
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+
+.exec-table__contact-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.exec-table__contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exec-table__contact-icon {
+  flex: 0 0 auto;
+  color: #838DA3;
+}
+
+.exec-table__contact-mobile {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.exec-table__contact-email {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.exec-table__skeleton-bar {
+  display: block;
+  height: 11px;
+  width: 70%;
+  border-radius: 999px;
+  background: #EDF1F7;
+}
+
+.exec-table__empty {
+  padding: var(--sp-6);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+}
+
+/* --- Row chevron column ------------------------------------------------ */
+
+.exec-table th.exec-table__chevron-col,
+.exec-table td.exec-table__chevron-cell {
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  padding: 13px 14px 13px 4px;
+  text-align: center;
+}
+
+.exec-table__row-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #94A3B8;
+  background: transparent;
+  transition: all 0.18s ease;
+}
+
+.exec-table tr:hover .exec-table__row-chevron {
+  color: #2563EB;
+  background: #EFF6FF;
+  transform: translateX(2px);
+}
+
+/* --- Row tooltip (follows the cursor over a teacher row) ---------------- */
+
+/* Default: floats just below the cursor, caret pointing up at it. */
+.row-tip {
+  position: fixed;
+  z-index: var(--z-toast);
+  transform: translate(-50%, 0);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg, #fff);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 22px rgba(8, 9, 54, 0.14);
+  animation: tip-in-below 0.12s ease;
+}
+
+.row-tip svg {
+  color: var(--primary);
+}
+
+/* Caret pointing up toward the cursor. */
+.row-tip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -4.5px;
+  transform: translateX(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border);
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 1px;
+}
+
+/* Near the bottom of the viewport: flip above the cursor instead. */
+.row-tip.is-above {
+  transform: translate(-50%, -100%);
+  animation-name: tip-in-above;
+}
+
+.row-tip.is-above::after {
+  top: auto;
+  bottom: -4.5px;
+  border-top: 0;
+  border-left: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+@keyframes tip-in-below {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 0) translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) translateY(0);
+  }
+}
+
+@keyframes tip-in-above {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -100%) translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) translateY(0);
+  }
+}
+
+.link-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: #E0E7FF;
+  color: #3730A3;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.link-action:hover {
+  background: #C7D2FE;
+}
+
+/* --- Pagination --------------------------------------------------------- */
+
+.exec-table-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.exec-table-card__count {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.exec-table-card__page-size select {
+  height: 32px;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  font-size: 12.5px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination__slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination__page,
+.pagination__nav {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.pagination__page:hover,
+.pagination__nav:hover:not(:disabled) {
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+.pagination__page.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.pagination__nav:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.pagination__ellipsis {
+  color: var(--text-muted);
+}
+
+/* --- Detail panel (no overlay; page behind stays usable) ---------------- */
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  width: min(900px, 100%);
+  background: var(--card-bg);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-pop);
+  animation: drawer-in 0.25s ease;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.drawer__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer__ident {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.drawer__avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #E0E7FF;
+  color: #3730A3;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.drawer__ident-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.drawer__name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.drawer__ident h3 {
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.drawer__pi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #3730A3;
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.02em;
+}
+
+.drawer__pi-badge-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #6366F1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.drawer__school-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 12.5px;
+}
+
+.drawer__school-name {
+  font-weight: 650;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: baseline;
+}
+
+/* Location info in the header: plain labels + values on one line. */
+.drawer__chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.drawer__chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* Separators between school and each region item */
+.drawer__chips .drawer__chip::before {
+  content: '\00B7';
+  font-weight: 700;
+  color: #838DA3;
+  margin-right: 4px;
+}
+
+.drawer__chip-value {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* The date reads as its own meta chip: soft blue pill with a calendar icon,
+   label and friendly format, so it doesn't get lost among the place names. */
+.drawer__chip--date {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+}
+
+/* Head row: calendar icon + label side by side; the date sits below,
+   indented to line up under the label text. */
+.drawer__chip--date .drawer__chip-date-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.drawer__chip--date .drawer__chip-value {
+  margin-left: 18px;
+}
+
+.drawer__chip--date::before {
+  content: none;
+}
+
+.drawer__chip--date .drawer__chip-icon {
+  flex: 0 0 auto;
+  color: #111827;
+}
+
+.drawer__chip--date .drawer__chip-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.drawer__chip--date .drawer__chip-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Right side of the header: the last-execution date badge plus the close
+   button, grouped and vertically centred against the ident block. */
+.drawer__head-side {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+.drawer__close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--page-bg);
+  color: var(--text-secondary);
+}
+
+.drawer__close:hover {
+  background: var(--border);
+  color: var(--text-primary);
+}
+
+/* Whole content area is one grey canvas; the cards sit straight on it. */
+.drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  background: #F1F5F9;
+}
+
+/* --- Plan figures (stat tiles) ------------------------------------------ */
+
+/* Grey full-bleed strip holding a row of separate white tiles. Each tile leads
+   with a tinted icon chip, then the figure and its caption. Same UI in both
+   drawers. */
+.drawer__stats,
+.drawer__summary {
+  container-type: inline-size;
+  padding: 12px 20px;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.drawer__stats .stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 13px;
+  background: #FFFFFF;
+  border: 1px solid #E6EAF2;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.stat-tile__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.stat-tile__icon--violet {
+  color: #7E22CE;
+  background: #F3E8FF;
+}
+
+.stat-tile__icon--green {
+  color: #15803D;
+  background: #DCFCE7;
+}
+
+.stat-tile__icon--blue {
+  color: #1D4ED8;
+  background: #DBEAFE;
+}
+
+.stat-tile__icon--orange {
+  color: #C2410C;
+  background: #FFEDD5;
+}
+
+.stat-tile__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.stat-tile__value {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.stat-tile__label {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+
+/* Execution-rate tile: the bar is the figure's context, sized from the same
+   percentage. */
+.stat-tile__bar {
+  display: block;
+  width: 100%;
+  max-width: 110px;
+  height: 3px;
+  margin-top: 3px;
+  border-radius: 999px;
+  background: #E9EDF3;
+  overflow: hidden;
+}
+
+.stat-tile__bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+.stat-tile__bar-fill--complete {
+  background: #10B981;
+}
+
+/* The tiles follow the drawer's own width, not the viewport's. */
+@container (max-width: 620px) {
+  .stat-grid,
+  .drawer__stats .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 340px) {
+  .stat-grid,
+  .drawer__stats .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Detail sections ---------------------------------------------------- */
+
+/* Same grey canvas as the student drawer's Observations panel, so both tabs
+   present their content as white cards on grey. */
+/* No box of its own: the drawer body carries the grey, so the student cards
+   sit straight on it. */
+.drawer__section {
+  padding: 0;
+}
+
+.drawer__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.drawer__section-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.drawer__section-head .drawer__section-title {
+  margin-bottom: 12px;
+}
+
+/* --- Students accordion (reference card design) --------------------------- */
+
+.drawer__expand-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.drawer__expand-divider {
+  color: var(--border);
+}
+
+.link-button--muted {
+  color: var(--text-secondary);
+}
+
+.link-button--muted:hover {
+  color: var(--text-primary);
+}
+
+/* Same rhythm as the domain cards in the student drawer: 12px between cards,
+   and cards with roomier padding so the rows breathe on the grey canvas. */
+.student-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.student {
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  background: var(--card-bg);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  overflow: hidden;
+}
+
+.student.is-expanded {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+.student--skeleton {
+  padding: var(--sp-3);
+}
+
+.student__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.student__head:hover {
+  background: #F8FAFF;
+}
+
+.student__chevron {
+  flex: 0 0 auto;
+  color: var(--text-primary);
+  transform: rotate(-90deg);
+  transition: transform 0.15s ease;
+}
+
+.student.is-expanded .student__chevron {
+  transform: rotate(0deg);
+}
+
+.student__avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.student__avatar.tone-purple {
+  background: #EDE9FE;
+  color: #6D28D9;
+}
+
+.student__avatar.tone-blue {
+  background: #DBEAFE;
+  color: #1D4ED8;
+}
+
+.student__avatar.tone-green {
+  background: #D1FAE5;
+  color: #047857;
+}
+
+.student__avatar.tone-orange {
+  background: #FFEDD5;
+  color: #C2410C;
+}
+
+.student__avatar.tone-pink {
+  background: #FCE7F3;
+  color: #BE185D;
+}
+
+.student__ident {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.student__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.student__id {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.student__head-stats {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.student__head-stat {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* Stat value and label sit on ONE line ("9 Sub-domains", "2/2 Plans
+   Executed") — the stacked two-line version made every student row feel
+   crowded and hurt readability. */
+.student__head-stat-text {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.student__head-stat-text strong {
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* "of N" — the shared denominator stays quieter than the executed figure. */
+.student__head-stat-of {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.student__head-stat-text span:last-child {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.student__panel {
+  padding: 0 14px 14px;
+}
+
+/* Flattened observation table: # / Domain / Intervention Plan / Status / Level. */
+.obs-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.obs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  background: var(--card-bg);
+}
+
+.obs-table th,
+.obs-table td {
+  padding: 11px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #EDF0F5;
+}
+
+.obs-table tbody tr:last-child th,
+.obs-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.obs-table thead th {
+  background: #F8FAFC;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.obs-table__index {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Domain column: sized so sub-domain + domain wrap on few lines. */
+.obs-table th:nth-child(2),
+.obs-table td:nth-child(2) {
+  width: 30%;
+  min-width: 200px;
+}
+
+.obs-table__sub {
+  margin: 0;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.obs-table__domain {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.obs-table__plan {
+  min-width: 180px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.obs-table__plan-text {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.obs-table__plan-text.is-expanded {
+  display: block;
+  -webkit-line-clamp: none;
+  overflow: visible;
+}
+
+.obs-plan-toggle {
+  margin-top: 2px;
+  padding: 0;
+  font-size: 12px;
+}
+
+.obs-table__status {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Level pill stacked over its execution date. */
+.obs-table__level {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.obs-table__level>.obs-table__date {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.obs-badge {
+  display: inline-block;
+  min-width: 88px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.obs-badge.is-executed {
+  background: #D1FAE5;
+  color: #047857;
+}
+
+.obs-badge.is-not-started {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+/* Level pill: defined once below (see "Achieved-level pill") — both drawers
+   share that single rule, so nothing is styled here. */
+.obs-level--empty {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.drawer__students-empty,
+.drawer__students-error {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.drawer__students-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  color: var(--danger);
+}
+
+/* --- Student table and view tabs ---------------------------------------- */
+
+.exec-view-tabs {
+  display: inline-flex;
+  align-items: center;
+  background: #F1F5F9;
+  padding: 4px;
+  border-radius: var(--radius-md, 8px);
+  gap: 4px;
+  border: 1px solid #E2E8F0;
+  width: fit-content;
+}
+
+.exec-view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748B;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.exec-view-tab:hover:not(.is-active) {
+  color: #1E293B;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.exec-view-tab.is-active {
+  color: #1E40AF;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.exec-view-tab__count {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: #E2E8F0;
+  color: #475569;
+}
+
+.exec-view-tab.is-active .exec-view-tab__count {
+  background: #DBEAFE;
+  color: #1D4ED8;
+}
+
+.student-class-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0369A1;
+  background: #E0F2FE;
+  border: 1px solid #BAE6FD;
+  border-radius: 4px;
+}
+
+/* --- Student Drawer: domain cards --------------------------------------- */
+
+/* No box of its own: the drawer body carries the grey, so the domain cards
+   sit straight on it. */
+.student__section {
+  padding: 0;
+}
+
+.dom-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dom-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  overflow: hidden;
+}
+
+.dom-card__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border: none;
+  border-bottom: 1px solid #E9EDF3;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.dom-card__head:hover {
+  background: #F8FAFC;
+}
+
+.dom-card.is-open .dom-card__head {
+  background: #F1F5F9;
+}
+
+.dom-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.dom-card__name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.dom-card__count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.dom-card__meta {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dom-card__caret {
+  flex: 0 0 auto;
+  color: #94A3B8;
+  transition: transform 0.2s ease;
+}
+
+.dom-card__caret.is-open {
+  transform: rotate(180deg);
+}
+
+/* Domain kind shows in the accent chips only — the card head stays grey. */
+.dom-card--rose .dom-card__icon,
+.dom-card--rose .dom-card__count { background: #FFE4E6; color: #BE123C; }
+
+.dom-card--green .dom-card__icon,
+.dom-card--green .dom-card__count { background: #DCFCE7; color: #15803D; }
+
+.dom-card--blue .dom-card__icon,
+.dom-card--blue .dom-card__count { background: #DBEAFE; color: #1D4ED8; }
+
+.dom-card--violet .dom-card__icon,
+.dom-card--violet .dom-card__count { background: #F3E8FF; color: #7E22CE; }
+
+.dom-card--amber .dom-card__icon,
+.dom-card--amber .dom-card__count { background: #FEF3C7; color: #B45309; }
+
+.dom-card--slate .dom-card__icon,
+.dom-card--slate .dom-card__count { background: #E9EDF3; color: #475569; }
+
+/* Domain body: one observation table for the whole domain, its sub-domains
+   distinguished per row by the badge in the Observation cell. */
+.dom-card__body {
+  background: #FFFFFF;
+}
+
+.obs-table-wrap {
+  overflow-x: auto;
+  background: #FFFFFF;
+}
+
+.obs-table-wrap .obs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.obs-table-wrap .obs-table thead th {
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 10px 14px;
+  border-bottom: 1px solid #E2E8F0;
+  white-space: nowrap;
+}
+
+.obs-table-wrap .obs-table tbody td {
+  padding: 12px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid #F1F5F9;
+  line-height: 1.5;
+  color: #1E293B;
+}
+
+/* No row hover tint in the observation table — the rows are read-only text, so
+   the rows stay plain white. */
+.obs-table-wrap .obs-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Observation column: the sub-domain is a caption on its own line, the
+   observation text sits under it. */
+.obs-table__obs {
+  vertical-align: top;
+}
+
+.obs-table__badge {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: #F1F5F9;
+  color: #64748B;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.obs-table__desc {
+  margin: 0;
+  font-size: 13px;
+  color: #334155;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Achieved-level pill — one neutral pill, shared by both drawers, exactly as
+   the User-wise table draws it. Levels are not colour-coded, so L1..L4 read
+   alike and only the value changes. */
+.obs-level {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #F3E8FF;
+  color: #6B21A8;
+  border: 1px solid #E9D5FF;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.student__sec-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.student__sec-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.student__sec-caption {
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.student__expand-all {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.student__expand-all:hover {
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+  color: var(--text-primary);
+}
+
+/* Assigned-teacher line under the student's school */
+.student__teacher-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 7px;
+}
+
+.student__teacher-icon {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+}
+
+.student__teacher-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.student__teacher-name {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.student__teacher-id {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Progress achieved cell */
+.progress-achieved-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 140px;
+}
+
+.progress-achieved-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.progress-achieved-pct {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.progress-achieved-count {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.progress-bar-fill--complete {
+  background: #10B981;
+}
+
+.progress-bar-fill--progress {
+  background: #3B82F6;
+}
+
+.progress-bar-fill--empty {
+  background: #CBD5E1;
+}
+
+/* --- Mock note ---------------------------------------------------------- */
+
+.exec-mock-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* --- Responsive --------------------------------------------------------- */
+
+@media (max-width: 1439px) {
+  .exec-filters__fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exec-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exec-panels .exec-panel:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 1023px) {
+  .exec-filters__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exec-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exec-panels .exec-panel:last-child {
+    grid-column: span 1;
+  }
+
+  .donut {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exec-filters__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exec-filters__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .exec-filters__submit-btn,
+  .exec-filters__clear-btn {
+    width: 100%;
+  }
+
+  .exec-table-card__head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exec-table-card__search {
+    min-width: 0;
+  }
+
+  .exec-table-card__tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exec-export-btn {
+    justify-content: center;
+  }
+
+  .exec-table-card__foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sp-3);
+  }
+
+  .exec-table-card__count {
+    justify-content: space-between;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
+
+  .teacher-summary__name {
+    flex-basis: 84px;
+  }
+
+  .teacher-summary__count {
+    flex-basis: 72px;
+  }
+
+  .student__head-stats {
+    gap: var(--sp-2);
+  }
+
+  .student__head-stat-text span:last-child {
+    display: none;
+  }
+}

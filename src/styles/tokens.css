@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Design tokens - Project Inclusion (PI Admin)
+   ========================================================================== */
+
+:root {
+  /* Brand / surfaces */
+  --sidebar-bg: #080936;
+  --sidebar-active-bg: #1a1b52;
+  --sidebar-text: #a9adcf;
+  --sidebar-text-dim: #767aa3;
+  --sidebar-text-active: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+
+  --primary: #1010f5;
+  --primary-hover: #0d0dc4;
+  --primary-active: #0b0ba8;
+  --primary-soft: #ebebff;
+  --primary-ring: rgba(16, 16, 245, 0.22);
+
+  --page-bg: #f3f5f9;
+  --card-bg: #ffffff;
+  --highlight: #fff0c2;
+  --highlight-border: #f5e0a0;
+  --lavender: #dcd5ff;
+  --lavender-strong: #b9adf7;
+
+  /* Text */
+  --text-primary: #202431;
+  --text-secondary: #626b7a;
+  --text-muted: #8a92a3;
+  --text-on-dark: #ffffff;
+
+  /* Lines & states */
+  --border: #d9dee8;
+  --border-strong: #c3cad8;
+  --danger: #d92d20;
+  --danger-bg: #fef3f2;
+  --danger-border: #fda29b;
+  --success: #067647;
+  --success-bg: #ecfdf3;
+  --success-border: #abefc6;
+  --warning-bg: #fffaeb;
+  --warning-border: #fedf89;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fs-title: 28px;
+  --fs-section: 17px;
+  --fs-label: 13px;
+  --fs-input: 14px;
+  --fs-body: 14px;
+  --fs-small: 12.5px;
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-pop: 0 16px 32px -12px rgba(16, 24, 40, 0.24);
+  --shadow-drawer: 0 0 48px rgba(8, 9, 54, 0.35);
+
+  /* Metrics */
+  --control-h: 42px;
+  --header-h: 64px;
+  --sidebar-w: 264px;
+  --sidebar-collapsed-w: 76px;
+  --page-max-w: 1440px;
+
+  /* Stacking order */
+  --z-popover: 90;
+  --z-header: 60;
+  --z-backdrop: 70;
+  --z-sidebar: 80;
+  --z-toast: 120;
+}
